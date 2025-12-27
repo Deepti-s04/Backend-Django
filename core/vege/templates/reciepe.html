@@ -1,0 +1,47 @@
+{%extends 'base.html'%}
+{%block start%}
+    <div class="container mt-5">
+        
+        <form class="col-6 mx-auto card shadow-lg p-5 " method="post" enctype="multipart/form-data">
+            {%csrf_token%}
+            <h2>Add Reciepe</h2>
+        <hr/>
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label" >Reciepe name</label>
+    <input type="text" required name="name" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label" >Reciepe Description</label>
+    <textarea  required class="form-control" name="description"></textarea>
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label" >Reciepe Image</label>
+    <input type="file" class="form-control" name="image">
+  </div>
+  
+  <br/><hr/>
+  <button type="submit" class="btn btn-success">Add Reciepe</button>
+</form>
+<br/>
+{{reciepe}}
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Name</th>
+      <th scope="col">Description</th>
+      <th scope="col">Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">1</th>
+      <td>{{reciepe.name}}</td>
+      <td>{{reciepe.description}}</td>
+      <td>{{reciepe.image}}</td>
+    </tr>
+    
+  </tbody>
+</table>
+    </div>
+{%endblock%}
